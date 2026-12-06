@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Личный кабинет — КС Документы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&family=SF+Pro+Text:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/app.css">
+<meta name="theme-color" content="#ffffff">
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="container">
+    <div class="brand">
+      <div class="mark"></div>
+      <span class="brand-name">КС<span class="sub">Документы</span></span>
+    </div>
+    <nav class="nav-links">
+      <a href="/">Главная</a>
+      <a href="#" class="active">Кабинет</a>
+    </nav>
+    <div class="user-pill">
+      <span class="balance-badge">Баланс: <span id="bal">{{user.balance}}</span> ₽</span>
+    </div>
+  </div>
+</header>
+
+<div class="container cabinet-wrap">
+  <aside class="cabinet-sidebar">
+    <div class="user-card">
+      <div class="user-avatar">{{user.name[0]|upper}}</div>
+      <div class="user-meta">
+        <div class="user-name">{{user.name}}</div>
+        <div class="user-email">{{user.email}}</div>
+      </div>
+    </div>
+    <nav class="side-nav">
+      <a href="#" class="side-link active">Проекты</a>
+      <a href="#" class="side-link">Пополнить баланс</a>
+      <a href="#" class="side-link">История платежей</a>
+      <a href="#" class="side-link">Настройки</a>
+    </nav>
+  </aside>
+
+  <main class="cabinet-main">
+    <div class="cabinet-header">
+      <h1>Мои проекты</h1>
+      <button class="btn btn-primary" onclick="location.href='#new'">Новый проект</button>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-value">{{projects|length}}</div>
+        <div class="stat-label">Проектов</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{user.balance}}</div>
+        <div class="stat-label">₽ на балансе</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">0</div>
+        <div class="stat-label">В обработке</div>
+      </div>
+    </div>
+
+    <div class="projects-list">
+      {% if projects %}
+        {% for p in projects %}
+        <div class="project-card">
+          <div class="project-info">
+            <div class="project-type-badge">{{p.document_type}}</div>
+            <div class="project-name">{{p.project_name}}</div>
+            <div class="project-client">Заказчик: {{p.client_name}}</div>
+            <div class="project-meta">
+              <span class="status {{p.status}}">{{p.status}}</span>
+              <span class="cost">{{p.cost}} ₽</span>
+            </div>
+          </div>
+          <div class="project-actions">
+            {% if p.status == "completed" and p.docs %}
+              {% for d in p.docs %}
+              <a href="{{d.download_url}}" class="btn btn-outline sm">📥 {{d.name}}</a>
+              {% endfor %}
+            {% else %}
+              <button class="btn btn-outline sm" disabled>Обработка...</button>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="empty-state">
+          <div class="empty-icon">📭</div>
+          <div class="empty-title">Проектов пока нет</div>
+          <div class="empty-sub">Создайте первый проект и загрузите исходные данные</div>
+          <button class="btn btn-primary" onclick="location.href='/cabinet?user_id=demo'">Создать проект</button>
+        </div>
+      {% endif %}
+    </div>
+  </main>
+</div>
+
+<div class="agent-wrap" id="agent">
+  <div class="agent-card">
+    <div class="agent-header">
+      <div class="agent-avatar">A</div>
+      <div class="agent-info">
+        <div class="agent-name">Агент оформления</div>
+        <div class="agent-status">Онлайн</div>
+      </div>
+      <button class="agent-minimize" onclick="toggleAgent()">−</button>
+    </div>
+    <div class="agent-messages" id="agent-messages">
+      <div class="msg agent">
+        <div class="msg-bubble">Нужно пополнить баланс или создать проект? Спросите меня.</div>
+      </div>
+    </div>
+    <div class="agent-input-wrap">
+      <input type="text" id="agent-input" placeholder="Напишите agente..." autocomplete="off">
+      <button class="agent-send" onclick="sendAgentMsg()">→</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

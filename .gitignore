@@ -1,0 +1,10 @@
+# KS-2/КС-3
+__pycache__/
+*.pyc
+.vercel/
+.venv/
+venv/
+data/uploads/
+documents/output/
+*.log
+.env

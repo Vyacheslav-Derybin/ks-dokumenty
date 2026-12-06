@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>КС-3 — Ведомость выполненных работ (образец)</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  body { font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.4; }
+  .header { text-align: center; margin-bottom: 20px; }
+  .doc-title { font-size: 16pt; font-weight: bold; text-transform: uppercase; }
+  .doc-subtitle { font-size: 14pt; margin-top: 5px; }
+  .info-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+  .info-table td { border: 1px solid #000; padding: 6px; font-size: 11pt; }
+  .works-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+  .works-table th, .works-table td { border: 1px solid #000; padding: 5px; font-size: 11pt; text-align: center; }
+  .works-table th { background: #f0f0f0; font-weight: bold; }
+  .signatures { margin-top: 30px; display: flex; justify-content: space-between; }
+  .signature-block { width: 45%; }
+  .signature-line { border-top: 1px solid #000; margin-top: 40px; padding-top: 5px; font-size: 10pt; }
+  .total-row { font-weight: bold; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="doc-title">Ведомость выполненных работ</div>
+    <div class="doc-subtitle">форма КС-3</div>
+    <div>№ 001 от 06.12.2026 г.</div>
+  </div>
+
+  <table class="info-table">
+    <tr><td colspan="4"><b>Мы, нижеподписавшиеся,</b> составили настоящую ведомость выполненных работ по договору подряда № Д-2026-001 от 01.11.2026:</td></tr>
+    <tr><td><b>Заказчик:</b></td><td colspan="3">ООО "СтройИнвест", ИНН 7701234567, г. Москва</td></tr>
+    <tr><td><b>Подрядчик:</b></td><td colspan="3">ИП Иванов И.И., ИНН 7701987654, г. Москва</td></tr>
+    <tr><td><b>Объект:</b></td><td colspan="3">Реконструкция производственного корпуса, г. Москва, ул. Строителей, д. 15</td></tr>
+    <tr><td><b>Период:</b></td><td colspan="3">с 01.11.2026 по 05.12.2026</td></tr>
+  </table>
+
+  <table class="works-table">
+    <thead>
+      <tr>
+        <th>№</th><th>№ акта КС-2</th><th>Дата акта</th><th>Наименование работы</th><th>Ед. изм.</th><th>Количество</th><th>Цена, руб.</th><th>Сумма, руб.</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>001</td><td>05.12.2026</td><td>Монтаж водопроводных труб</td><td>п.м.</td><td>150</td><td>850,00</td><td>127 500,00</td></tr>
+      <tr><td>2</td><td>002</td><td>05.12.2026</td><td>Установка сантехники</td><td>компл.</td><td>1</td><td>45 000,00</td><td>45 000,00</td></tr>
+      <tr><td>3</td><td>003</td><td>06.12.2026</td><td>Проводка электрики</td><td>п.м.</td><td>200</td><td>320,00</td><td>64 000,00</td></tr>
+      <tr class="total-row"><td colspan="6">ИТОГО:</td><td></td><td>236 500,00</td></tr>
+      <tr><td colspan="6">НДС 20%:</td><td></td><td>47 300,00</td></tr>
+      <tr class="total-row"><td colspan="6">ВСЕГО к оплате:</td><td></td><td>283 800,00</td></tr>
+    </tbody>
+  </table>
+
+  <p><b>В соответствии с актами приёма-передачи выполненных работ формы КС-2, приложенными к настоящей ведомости.</b></p>
+
+  <div class="signatures">
+    <div class="signature-block">
+      <div class="signature-line">Заказчик: _________________ / ООО "СтройИнвест" /</div>
+      <div class="signature-line">Подпись / расшифровка / дата</div>
+    </div>
+    <div class="signature-block">
+      <div class="signature-line">Подрядчик: _________________ / ИП Иванов И.И. /</div>
+      <div class="signature-line">Подпись / расшифровка / дата</div>
+    </div>
+  </div>
+</body>
+</html>

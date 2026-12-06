@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>КС-2/КС-3 — комплект документов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/app.css?v=4">
+<meta name="theme-color" content="#07080b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+
+<!-- Top bar -->
+<header class="top-bar">
+  <div class="container">
+    <div class="brand">
+      <div class="mark"></div>
+      <span>КС<span class="sub">Документы</span></span>
+    </div>
+    <div class="balance-pill">
+      <span>Баланс: <span id="bal">0</span> ₽</span>
+      <button class="btn btn-primary btn-sm" id="btn-topup" onclick="openTopup()">Пополнить</button>
+    </div>
+  </div>
+</header>
+
+<!-- Topup popup -->
+<div class="modal" id="topup-modal">
+  <div class="modal-backdrop" onclick="closeTopup()"></div>
+  <div class="modal-card">
+    <div class="modal-header">
+      <span class="modal-title">Пополнение баланса</span>
+      <button class="btn-close" onclick="closeTopup()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="price-option selected" data-amount="500" onclick="selectAmount(this, 500)">
+        <span class="amount">500 ₽</span>
+        <span class="desc">3× КС-2 или 2× КС-3</span>
+      </div>
+      <div class="price-option" data-amount="1000" onclick="selectAmount(this, 1000)">
+        <span class="amount">1 000 ₽</span>
+        <span class="desc">6× КС-2 или 5× КС-3</span>
+      </div>
+      <div class="price-option" data-amount="3000" onclick="selectAmount(this, 3000)">
+        <span class="amount">3 000 ₽</span>
+        <span class="desc">20× КС-2 или 15× КС-3</span>
+      </div>
+      <div class="custom-input">
+        <label>Своя сумма:</label>
+        <input type="number" id="topup-custom" placeholder="0" min="100" step="100">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeTopup()">Отмена</button>
+      <button class="btn btn-primary btn-large" id="btn-confirm-topup" disabled>Пополнить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Main flow -->
+<main class="flow" id="flow">
+  <div class="container">
+
+    <div class="steps" id="steps">
+      <div class="step done" id="s1"><span class="n">1</span><span class="l">Загрузить</span></div>
+      <div class="step" id="s2"><span class="n">2</span><span class="l">Проверить</span></div>
+      <div class="step" id="s3"><span class="n">3</span><span class="l">Комплект</span></div>
+    </div>
+
+    <section class="screen" id="screen-upload">
+      <div class="hero">
+        <h1>Загрузите исходные данные</h1>
+        <p class="sub">Чертежи, сметы, формы заказчика — в любом формате. Проверим и оформим КС-2 / КС-3.</p>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <div class="dz-icon">⬆️</div>
+        <div class="dz-title">Перетащите файлы сюда</div>
+        <div class="dz-sub">или нажмите, чтобы выбрать</div>
+        <input type="file" id="file-input" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.dwg,.txt,.csv" style="display:none">
+      </div>
+
+      <div class="file-list" id="file-list"></div>
+      <div class="hint">PDF, Word, Excel, изображения, чертежи · до 20 МБ · макс. 10 файлов</div>
+
+      <button class="btn btn-primary btn-large" id="btn-next" disabled>Проверить данные</button>
+    </section>
+
+    <section class="screen hidden" id="screen-review">
+      <div class="hero">
+        <h1>Проверка данных</h1>
+        <p class="sub">Агент analysирует файлы и укажет, что не хватает для сдачи заказчику.</p>
+      </div>
+
+      <div class="validation-card">
+        <div class="v-header">
+          <div class="v-status" id="v-status-icon">⏳</div>
+          <div class="v-text">
+            <div class="v-title" id="v-title">Проверяем файлы…</div>
+            <div class="v-sub" id="v-sub">Это займёт несколько секунд</div>
+          </div>
+        </div>
+        <div class="v-issues" id="v-issues"></div>
+      </div>
+
+      <div class="agent-inline" id="agent-inline">
+        <div class="ai-header">
+          <div class="ai-avatar">A</div>
+          <div class="ai-info">
+            <div class="ai-name">Агент оформления</div>
+            <div class="ai-status">● Онлайн</div>
+          </div>
+        </div>
+        <div class="ai-messages" id="ai-messages">
+          <div class="msg agent"><div class="mb">Пришлите файлы — проверю реквизиты и скажу, всё ли готово для КС-2 / КС-3.</div></div>
+        </div>
+        <div class="ai-input-wrap">
+          <input type="text" id="ai-input" placeholder="Напишите агента…" autocomplete="off">
+          <button class="ai-send" onclick="sendAgentMsg()">→</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-outline" id="btn-reupload">Загрузить ещё</button>
+        <button class="btn btn-primary btn-large" id="btn-generate" disabled>Получить комплект</button>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="screen-result">
+      <div class="hero">
+        <h1>Комплект готов</h1>
+        <p class="sub">Документы проверены и оформлены под вашего заказчика.</p>
+      </div>
+
+      <div class="doc-package" id="doc-package"></div>
+
+      <div class="actions">
+        <button class="btn btn-outline" onclick="location.reload()">Новый комплект</button>
+        <a href="/cabinet?user_id=demo" class="btn btn-primary">В кабинет</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Fixed agent -->
+<button class="af-fab" id="af-fab" onclick="toggleFixedAgent()">🤖</button>
+<div class="af-card" id="af-card">
+  <div class="af-header">
+    <div class="af-avatar">A</div>
+    <div class="af-info">
+      <div class="af-name">Агент оформления</div>
+      <div class="af-status">● Онлайн</div>
+    </div>
+    <button class="af-close" onclick="toggleFixedAgent()">✕</button>
+  </div>
+  <div class="af-messages" id="af-messages">
+    <div class="msg agent"><div class="mb">Здравствуйте! Помогу оформить КС-2 и КС-3. Загрузите файлы — проверю и сформирую комплект.</div></div>
+  </div>
+  <div class="af-input-wrap">
+    <input type="text" id="af-input" placeholder="Напишите агента…" autocomplete="off">
+    <button class="af-send" onclick="sendFixedAgentMsg()">→</button>
+  </div>
+</div>
+
+<script src="/static/js/app.js?v=4"></script>
+</body>
+</html>

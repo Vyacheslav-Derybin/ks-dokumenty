@@ -1,0 +1,2 @@
+{"id": "F_BOOT_001", "text": "Контур памяти агента КС-2/КС-3 инициализирован", "type": "fact", "category": "system", "status": "V", "checked": "2026-12-06"}
+{"id": "D_BOOT_001", "text": "Контур памяти создан по протоколу SuperAgent", "type": "decision", "category": "system", "status": "approved", "date": "2026-12-06"}

@@ -8,3 +8,4 @@ data/uploads/
 documents/output/
 *.log
 .env
+web-standalone/
